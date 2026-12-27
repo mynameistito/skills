@@ -1,0 +1,4 @@
+interface:
+  display_name: "SSH Gift"
+  short_description: "Offload Linux workloads to disposable SSH VMs"
+  default_prompt: "Use $ssh-gift to offload Linux builds and tests to disposable remote VMs."

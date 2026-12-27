@@ -19,6 +19,7 @@ This repository collects reusable skills under `skills/`. Each skill is a self-c
 | `pwsh7` | Recover any agent session from an outdated Windows PowerShell host by launching the installed PowerShell 7.6+ runtime. |
 | `babysit-pr` | Review one named PR, fix clear feedback, verify CI, and reply with signed updates. |
 | `repo-triage` | Find existing issues, pull requests, and released fixes for a repository problem. |
+| `ssh-gift` | Offload Linux builds, tests, and artifact collection to disposable ssh.gift VMs. |
 | `testing` | Apply testing standards for TypeScript and Effect projects using Bun and Vitest. |
 
 ## Installation
@@ -43,6 +44,7 @@ npx skills add mynameistito/skills/powershell
 npx skills add mynameistito/skills/pwsh7
 npx skills add mynameistito/skills/babysit-pr
 npx skills add mynameistito/skills --skill repo-triage
+npx skills add mynameistito/skills --skill ssh-gift
 npx skills add mynameistito/skills/testing
 npx skills add mynameistito/skills --skill browse
 npx skills add mynameistito/skills --skill blacksmith
@@ -146,6 +148,12 @@ Invoke `$repo-triage` after installation, or give any agent with access to the f
 
 > Read [the repository triage playbook](skills/repo-triage/SKILL.md) and follow it.
 
+### `ssh-gift`
+
+Offloads Linux workloads to 15-minute [ssh.gift](https://ssh.gift) VMs, with resource selection, deadline-aware batching, transfer safety, and checksum-verified artifact retrieval. Invoke `$ssh-gift` to keep heavy Linux builds and tests off your local machine. The web-terminal smoke test passed; direct SSH, SCP, and SFTP still require verification on the intended host.
+
+See `skills/ssh-gift/SKILL.md` and `skills/ssh-gift/references/session-patterns.md`.
+
 ### `testing`
 
 Guides agents through meaningful TypeScript and Effect testing: choosing unit, integration, or regression coverage; testing typed failures through Effect Layers; selecting honest test doubles; isolating time and state; covering Cloudflare boundaries; and running focused verification.
@@ -205,6 +213,11 @@ skills/
     ├── repo-triage/
     │   ├── SKILL.md
     │   └── agents/openai.yaml
+    ├── ssh-gift/
+    │   ├── SKILL.md
+    │   ├── agents/openai.yaml
+    │   ├── references/session-patterns.md
+    │   └── references/artery-blood.md
     ├── testing/
     │   ├── SKILL.md
     │   ├── agents/openai.yaml
